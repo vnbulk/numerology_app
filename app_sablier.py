@@ -152,7 +152,9 @@ def render_sablier_svg(d: dict) -> str:
 
 st.title("Portrait Numérologique (Arcanes)")
 
-col2, col3, col4 = st.columns([1, 1, 1])
+col1, col2, col3, col4 = st.columns([2, 1, 1, 1])
+with col1:
+    name = st.text_input("Имя / Prénom", placeholder="Ex: Иван")
 with col2:
     day = st.number_input("Число (Jour)", min_value=1, max_value=31, value=21)
 with col3:
@@ -184,7 +186,5 @@ with col_left:
 with col_right:
     st.markdown(f"""
     - **12. Псих. комфорт** `(7+8)` : **{res['12']}**
-    - **13. Как я вижу себя сам** `(1+4+6)` : **{res['13']}**
-    - **14. Как меня видят другие** `(3+5+6)` : **{res['14']}**
     - **15. Что поможет в 11** `((9+10+11)-7)` : **{res['15']}**
     """)
