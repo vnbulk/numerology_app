@@ -1,6 +1,7 @@
 import streamlit as st
+import html
 
-st.set_page_config(page_title="Portrait Numérologique (Arcanes)", layout="centered")
+st.set_page_config(page_title="Архетип", layout="centered")
 
 def reduce_arcane(n: int) -> int:
     """Réduit un nombre selon la règle >22 -> -22 (avec valeur absolue pour les différences)."""
@@ -53,8 +54,9 @@ def compute_arcanes(day: int, month: int, year: int) -> dict:
         "13": p13, "14": p14, "15": p15
     }
 
-def render_sablier_svg(d: dict) -> str:
+def render_sablier_svg(d: dict, name: str = "") -> str:
     """Génère le diagramme SVG en sablier fidèle au schéma manuscrit."""
+    safe_name = html.escape(name.strip()) if name else ""
     return f"""
     <svg viewBox="0 0 760 560" width="100%" style="max-width: 760px; display: block; margin: 0 auto; font-family: 'Segoe UI', Roboto, sans-serif;">
       <style>
@@ -62,6 +64,7 @@ def render_sablier_svg(d: dict) -> str:
         .tri-accent {{ fill: #f4efe6; stroke: #2c3e50; stroke-width: 2; }}
         .title-label {{ font-size: 11px; font-weight: 700; fill: #34495e; text-anchor: middle; }}
         .sub-label {{ font-size: 10px; fill: #7f8c8d; text-anchor: middle; }}
+        .name-label {{ font-size: 15px; font-weight: 700; fill: #2c3e50; text-anchor: middle; }}
         .val {{ font-size: 18px; font-weight: 800; fill: #c0392b; text-anchor: middle; }}
         .side-box {{ fill: #f8f9fa; stroke: #bdc3c7; stroke-width: 1.5; rx: 8; }}
       </style>
@@ -105,11 +108,7 @@ def render_sablier_svg(d: dict) -> str:
       <text x="102" y="116" class="title-label">13 • КАК Я ВИЖУ СЕБЯ</text>
       <text x="102" y="142" class="val">{d['13']}</text>
       <text x="102" y="158" class="sub-label">(1 + 4 + 6)</text>
-
-      <rect x="570" y="95" width="175" height="75" class="side-box"/>
-      <text x="657" y="116" class="title-label">14 • КАК ВИДЯТ ДРУГИЕ</text>
-      <text x="657" y="142" class="val">{d['14']}</text>
-      <text x="657" y="158" class="sub-label">(3 + 5 + 6)</text>
+      <text x="102" y="195" class="name-label">{safe_name}</text>
 
       <!-- ================= TRIANGLE INFÉRIEUR (DROIT) ================= -->
       <!-- A. Детство (1+4) -->
@@ -165,7 +164,7 @@ with col4:
 res = compute_arcanes(day, month, year)
 
 # Affichage visuel en sablier
-st.markdown(render_sablier_svg(res), unsafe_allow_html=True)
+st.markdown(render_sablier_svg(res, name), unsafe_allow_html=True)
 
 st.divider()
 
