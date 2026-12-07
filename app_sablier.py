@@ -82,15 +82,15 @@ def render_sablier_svg(d: dict) -> str:
       <text x="526" y="48" class="title-label">3 • ЭКЗАМЕН (Рік)</text>
       <text x="526" y="73" class="val">{d['3']}</text>
 
-      <!-- 4. Комплекси (1+2) -->
+      <!-- 4. Комплексы (1+2) -->
       <polygon points="233,115 380,115 306,200" class="tri-accent"/>
-      <text x="306" y="133" class="title-label">4 • КОМПЛЕКСИ</text>
+      <text x="306" y="133" class="title-label">4 • КОМПЛЕКСЫ</text>
       <text x="306" y="157" class="val">{d['4']}</text>
       <text x="306" y="173" class="sub-label">(1+2)</text>
 
-      <!-- 5. Мислення (2+3) -->
+      <!-- 5. Мышление (2+3) -->
       <polygon points="380,115 526,115 453,200" class="tri-accent"/>
-      <text x="453" y="133" class="title-label">5 • МИСЛЕННЯ</text>
+      <text x="453" y="133" class="title-label">5 • МЫШЛЕНИЕ</text>
       <text x="453" y="157" class="val">{d['5']}</text>
       <text x="453" y="173" class="sub-label">(2+3)</text>
 
@@ -112,11 +112,11 @@ def render_sablier_svg(d: dict) -> str:
       <text x="657" y="158" class="sub-label">(3 + 5 + 6)</text>
 
       <!-- ================= TRIANGLE INFÉRIEUR (DROIT) ================= -->
-      <!-- A. Дитинство (1+4) -->
+      <!-- A. Детство (1+4) -->
       <polygon points="380,285 306,370 453,370" class="tri"/>
       <text x="380" y="328" class="title-label">A • (1+4)</text>
       <text x="380" y="349" class="val">{d['A']}</text>
-      <text x="380" y="364" class="sub-label">ДИТИНСТВО</text>
+      <text x="380" y="364" class="sub-label">ДЕТСТВО</text>
 
       <!-- B. Травма (2+4) -->
       <polygon points="306,370 233,455 380,455" class="tri-accent"/>
@@ -152,20 +152,13 @@ def render_sablier_svg(d: dict) -> str:
 
 st.title("Portrait Numérologique (Arcanes)")
 
-col1, col2, col3, col4 = st.columns([2, 1, 1, 1])
-with col1:
-    name = st.text_input("Имя / Prénom", placeholder="Ex: Иван")
+col2, col3, col4 = st.columns([1, 1, 1])
 with col2:
     day = st.number_input("Число (Jour)", min_value=1, max_value=31, value=21)
 with col3:
     month = st.number_input("Місяць (Mois)", min_value=1, max_value=12, value=10)
 with col4:
     year = st.number_input("Рік (Année)", min_value=1900, max_value=2100, value=2008)
-
-if name:
-    st.subheader(f"Карта : {name} — {day:02d}.{month:02d}.{year}")
-else:
-    st.subheader(f"Дата : {day:02d}.{month:02d}.{year}")
 
 res = compute_arcanes(day, month, year)
 
@@ -190,7 +183,7 @@ with col_left:
 
 with col_right:
     st.markdown(f"""
-    - **12. Психолог. комфорт** `(7+8)` : **{res['12']}**
+    - **12. Псих. комфорт** `(7+8)` : **{res['12']}**
     - **13. Как я вижу себя сам** `(1+4+6)` : **{res['13']}**
     - **14. Как меня видят другие** `(3+5+6)` : **{res['14']}**
     - **15. Что поможет в 11** `((9+10+11)-7)` : **{res['15']}**
