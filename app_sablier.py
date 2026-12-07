@@ -74,12 +74,12 @@ def render_sablier_svg(d: dict) -> str:
 
       <!-- 2. Школа -->
       <polygon points="306,30 453,30 380,115" class="tri"/>
-      <text x="380" y="48" class="title-label">2 • ШКОЛА (Місяць)</text>
+      <text x="380" y="48" class="title-label">2 • ШКОЛА (Месяц)</text>
       <text x="380" y="73" class="val">{d['2']}</text>
 
       <!-- 3. Экзамен -->
       <polygon points="453,30 600,30 526,115" class="tri"/>
-      <text x="526" y="48" class="title-label">3 • ЭКЗАМЕН (Рік)</text>
+      <text x="526" y="48" class="title-label">3 • ЭКЗАМЕН (Год)</text>
       <text x="526" y="73" class="val">{d['3']}</text>
 
       <!-- 4. Комплексы (1+2) -->
@@ -154,13 +154,13 @@ st.title("Portrait Numérologique (Arcanes)")
 
 col1, col2, col3, col4 = st.columns([2, 1, 1, 1])
 with col1:
-    name = st.text_input("Имя / Prénom", placeholder="Ex: Иван")
+    name = st.text_input("Имя", placeholder=" ")
 with col2:
-    day = st.number_input("Число (Jour)", min_value=1, max_value=31, value=21)
+    day = st.number_input("Число", min_value=1, max_value=31, value=21)
 with col3:
-    month = st.number_input("Місяць (Mois)", min_value=1, max_value=12, value=10)
+    month = st.number_input("Месяц", min_value=1, max_value=12, value=10)
 with col4:
-    year = st.number_input("Рік (Année)", min_value=1900, max_value=2100, value=2008)
+    year = st.number_input("Год", min_value=1900, max_value=2100, value=2008)
 
 res = compute_arcanes(day, month, year)
 
